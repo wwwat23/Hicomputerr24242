@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>...</title>
+<style>
+    body {
+        margin: 0;
+        background: black;
+        overflow: hidden;
+        font-family: sans-serif;
+    }
+
+    .texto1 {
+        position: absolute;
+        top: 35%;
+        width: 100%;
+        text-align: center;
+        color: red;
+        font-size: 40px;
+        z-index: 2;
+    }
+
+    .texto2 {
+        position: absolute;
+        top: 50%;
+        width: 100%;
+        text-align: center;
+        color: red;
+        font-size: 30px;
+        z-index: 2;
+    }
+
+    .ojo {
+        position: absolute;
+        width: 70px;
+        height: 50px;
+        background: #111;
+        border-radius: 50%;
+        overflow: hidden;
+        z-index: 1;
+    }
+
+    .pupila {
+        width: 20px;
+        height: 20px;
+        background: black;
+        border-radius: 50%;
+        position: absolute;
+        top: 15px;
+        left: 25px;
+    }
+</style>
+</head>
+<body>
+
+<div class="texto1">147 WOOD AVENUE</div>
+<div class="texto2">PC INFECTED</div>
+
+<script>
+    const ojos = [];
+
+    function zonaProhibida(x, y) {
+        let centroX = window.innerWidth / 2;
+        let centroY = window.innerHeight * 0.45;
+
+        return (
+            x > centroX - 250 &&
+            x < centroX + 250 &&
+            y > centroY - 150 &&
+            y < centroY + 150
+        );
+    }
+
+    for (let i = 0; i < 40; i++) {
+        let x, y;
+
+        do {
+            x = Math.random() * window.innerWidth;
+            y = Math.random() * window.innerHeight;
+        } while (zonaProhibida(x, y));
+
+        let ojo = document.createElement("div");
+        ojo.className = "ojo";
+        ojo.style.top = y + "px";
+        ojo.style.left = x + "px";
+
+        let pupila = document.createElement("div");
+        pupila.className = "pupila";
+
+        ojo.appendChild(pupila);
+        document.body.appendChild(ojo);
+
+        ojos.push({ojo, pupila});
+    }
+
+    function moverOjosRandom() {
+        ojos.forEach(o => {
+            let px = 15 + (Math.random() * 20 - 10);
+            let py = 10 + (Math.random() * 20 - 10);
+            o.pupila.style.left = px + "px";
+            o.pupila.style.top = py + "px";
+        });
+    }
+
+    setInterval(moverOjosRandom, 300);
+
+    document.addEventListener("mousemove", (e) => {
+        ojos.forEach(o => {
+            let rect = o.ojo.getBoundingClientRect();
+            let dx = e.clientX - (rect.left + rect.width/2);
+            let dy = e.clientY - (rect.top + rect.height/2);
+
+            let angle = Math.atan2(dy, dx);
+
+            let px = 25 + Math.cos(angle) * 10;
+            let py = 15 + Math.sin(angle) * 10;
+
+            o.pupila.style.left = px + "px";
+            o.pupila.style.top = py + "px";
+        });
+    });
+</script>
+
+</body>
+</html>
